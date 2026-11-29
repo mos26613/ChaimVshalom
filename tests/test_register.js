@@ -28,7 +28,7 @@ const { chromium } = require('playwright');
    if (covered.length) fail(`${w}px: button covers ${covered.join(', ')}`);
    console.log(String(w).padStart(5), 'px: checked');
    await p.close(); }
- // The "Sign up here" button on the Classes page opens the Google Form in a new tab.
+ // The "Sign up here" button on the Classes page opens an email to the center (subject "Class registration").
  for (const w of [320, 390, 1280]) {
    const p = await b.newPage({ viewport: { width: w, height: 800 } });
    await p.goto('http://localhost:8765/classes.html', { waitUntil: 'networkidle' });
@@ -36,8 +36,7 @@ const { chromium } = require('playwright');
      const box = a.getBoundingClientRect();
      return { text: a.textContent.trim(), href: a.href, target: a.target, rel: a.rel,
        inside: box.left >= 0 && box.right <= innerWidth, overflow: document.documentElement.scrollWidth - innerWidth }; });
-   if (!r || r.text !== '📝 Sign up here' || r.href !== 'https://forms.gle/sbRKyN59JcLqJEvbA' || r.target !== '_blank'
-       || !r.rel.includes('noopener') || !r.inside || r.overflow > 0) fail(`${w}px sign-up button: ${JSON.stringify(r)}`);
+   if (!r || r.text !== '📝 Sign up here' || r.href !== 'mailto:cvswomenslc@gmail.com?subject=Class%20registration' || !r.inside || r.overflow > 0) fail(`${w}px sign-up button: ${JSON.stringify(r)}`);
    else console.log(String(w).padStart(5), 'px: Sign up button OK');
    await p.close(); }
  // Classes page layout: Sign up, then the leaf divider, then "Have a question?". The peach

@@ -238,15 +238,16 @@ first (see `CLAUDE.md`).
   arrow; the first scroll, tap or key glides it into the header. It doesn't
   repeat in that tab (other pages, back to Home, reload), and is skipped for
   "reduce motion".
-- Classes page Registration: "📝 Sign up here" button to the Google Form
-  (https://forms.gle/sbRKyN59JcLqJEvbA; the maintainer confirmed it works), a leaf divider, then "Have a
+- Classes page Registration: "📝 Sign up here" button that opens an email to
+  the center, subject "Class registration" (until Nov 29, 2026 it went to the
+  whole-series Google Form; the manager asked for email instead), a leaf divider, then "Have a
   question?" with WhatsApp us / Call us. "Share with a friend" is in a small
   peach box ("Know someone who'd enjoy this?"): on tablets and computers to
   the right of Registration, with a vertical leaf divider between them; on
   phones underneath.
 - Floating "✍️ Register for classes" button in the bottom-right corner of every
-  page; one click goes to the Registration section of the Classes page
-  (`classes.html#registration`). It may cover the copyright line at the very
+  page; it opens an email to the center, subject "Class registration" (the
+  manager's request, Nov 29, 2026; it used to go to `classes.html#registration`). It may cover the copyright line at the very
   bottom of a page; the maintainer decided that's fine (no extra footer space).
 
 - Code review and tidy-up (Oct 21, 2026), no visible change: the tests now
