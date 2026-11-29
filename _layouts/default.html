@@ -66,9 +66,10 @@
     </div>
   </main>
 
-  <!-- A floating "Register" button in the corner of every page; it takes
-       visitors to the Registration section of the Classes page. -->
-  <a class="register-float" href="classes.html#registration">
+  <!-- A floating "Register" button in the corner of every page; it opens an
+       email to the center (the address in _data/contact.yml), with the
+       subject "Class registration" already filled in. -->
+  <a class="register-float" href="mailto:{{ site.data.contact.email }}?subject={{ "Class registration" | url_encode | replace: "+", "%20" }}">
     <span aria-hidden="true">✍️</span> Register for classes
   </a>
 
