@@ -9,42 +9,33 @@ description: "Upcoming events and trips at Chaim V'Shalom Women's Learning Cente
         <h2>Upcoming</h2>
         <!-- An event with its flyer: the flyer on top on phones, beside the
              details on larger screens. Tapping the flyer opens it full size. -->
-        <div class="card flyer-card" id="chanukah-chagigah">
-          <a class="flyer-link" href="images/chanukah-chagigah-flyer.webp" target="_blank" rel="noopener">
-            <img src="images/chanukah-chagigah-flyer.webp" width="1024" height="1536" loading="lazy"
-                 alt="Flyer for the Chanukah Chagigah, Tuesday, December 8th, 9:00 to 11:00 a.m. The details are written out on this page.">
+        <div class="card flyer-card" id="tu-bshvat-event">
+          <a class="flyer-link" href="images/tu-bshvat-event-flyer.webp" target="_blank" rel="noopener">
+            <img src="images/tu-bshvat-event-flyer.webp" width="1024" height="1536"
+                 alt="Flyer for the Tu B'Shvat Event, Motzei Shabbos, January 16th, 8:00 p.m. The details are written out on this page.">
           </a>
           <div class="flyer-text">
-            <h3>Chanukah Chagigah</h3>
-            <p><em>A Morning of Inspiration, Creativity and Connection</em></p>
+            <h3>Tu B'Shvat Event</h3>
+            <p><em>Chaim V'Shalom invites the women of the community to a Tu B'Shvat Event</em></p>
+            <p class="actions-label">Speakers:</p>
             <ul class="highlights">
-              <li><span class="highlight-icon" aria-hidden="true">🥐</span>Festive Breakfast</li>
-              <li><span class="highlight-icon" aria-hidden="true">💬</span>Q&amp;A Session with Mrs. Fayge Grossman and Mrs. Rivka Segal</li>
-              <li><span class="highlight-icon" aria-hidden="true">🎨</span>Creative Painting Party</li>
+              <li><span class="highlight-icon" aria-hidden="true">🌱</span>Mrs. Blimi Botwinick: <em>Be Fruitful and Grateful</em></li>
+              <li><span class="highlight-icon" aria-hidden="true">🌿</span>Mrs. Fayge Grossman: <em>Amen and Emunah</em></li>
             </ul>
             <dl class="details">
               <dt><span class="details-icon" aria-hidden="true">📅</span>When</dt>
-              <dd>Tuesday, December 8th, 2026 (<span lang="he" dir="rtl">כ״ח כסלו</span>)</dd>
-              <dt><span class="details-icon" aria-hidden="true">🕘</span>Time</dt>
-              <dd>9:00&ndash;11:00 a.m.</dd>
+              <dd>Motzei Shabbos, January 16th, 2027</dd>
+              <dt><span class="details-icon" aria-hidden="true">🕗</span>Time</dt>
+              <dd>8:00 p.m.</dd>
               <dt><span class="details-icon" aria-hidden="true">📍</span>Where</dt>
-              <dd>
-                Sorek 30/2 (white door on the left)<br>
-                <a href="https://maps.app.goo.gl/TCkJrz72iCcvFxEPA" target="_blank" rel="noopener">Google Maps</a>
-                &middot;
-                <a href="https://waze.com/ul?ll=31.7152846%2C34.9878998&amp;navigate=yes" target="_blank" rel="noopener">Waze</a>
-              </dd>
+              <dd>Location to be announced</dd>
               <dt><span class="details-icon" aria-hidden="true">🏷️</span>Price</dt>
-              <dd>FREE for members (registered for the full 8-session program)<br>80₪ for non-members</dd>
+              <dd>30₪</dd>
             </dl>
-            <ul class="highlights">
-              <li><span class="highlight-icon" aria-hidden="true">✉️</span>Please submit your questions in advance to <a href="mailto:{{ site.data.contact.email }}">{{ site.data.contact.email }}</a></li>
-              <li><span class="highlight-icon" aria-hidden="true">♿</span>Wheelchair accessible</li>
-            </ul>
-            <p class="actions-label">To register:</p>
+            <p class="actions-label">For registration and more information, please contact Batsheva Singer:</p>
             <p class="actions">
-              <a class="button button--soft" href="mailto:{{ site.data.contact.email }}?subject={{ "Chanukah Chagigah registration" | url_encode | replace: "+", "%20" }}"><span aria-hidden="true">✉️</span> Email us</a>
-              <a class="button button--soft" href="https://wa.me/{{ site.data.contact.whatsapp }}?text={{ "Hi, I'd like to register for the Chanukah Chagigah." | url_encode | replace: "+", "%20" }}" target="_blank" rel="noopener"><span aria-hidden="true">💬</span> WhatsApp us</a>
+              <a class="button button--soft" href="https://wa.me/{{ site.data.contact.whatsapp }}?text={{ "Hi, I'd like to register for the Tu B'Shvat Event." | url_encode | replace: "+", "%20" }}" target="_blank" rel="noopener"><span aria-hidden="true">💬</span> WhatsApp</a>
+              <a class="button button--soft" href="mailto:{{ site.data.contact.email }}?subject={{ "Tu B'Shvat Event registration" | url_encode | replace: "+", "%20" }}"><span aria-hidden="true">✉️</span> Email</a>
             </p>
           </div>
         </div>
@@ -53,4 +44,28 @@ description: "Upcoming events and trips at Chaim V'Shalom Women's Learning Cente
       <section class="section">
         <h2>Trips</h2>
         <p>Trips will be coming B"H. Stay tuned...</p>
+      </section>
+
+      <section class="section" id="past-events">
+        <h2>Past events</h2>
+        <!-- A past event, kept small: a little flyer beside its name and date -->
+        <div class="card past-event" id="chanukah-chagigah">
+          <a class="past-event-flyer" href="images/chanukah-chagigah-flyer.webp" target="_blank" rel="noopener">
+            <img src="images/chanukah-chagigah-flyer.webp" width="1024" height="1536" loading="lazy"
+                 alt="Flyer for the Chanukah Chagigah, opens full size">
+          </a>
+          <div>
+            <h3>Chanukah Chagigah</h3>
+            <p><em>A Morning of Inspiration, Creativity and Connection</em></p>
+            <p>Tuesday, December 8th, 2026 (<span lang="he" dir="rtl">כ״ח כסלו</span>)</p>
+          </div>
+        </div>
+        <div class="card past-event" id="inaugural-program">
+          <span class="past-event-flyer past-event-icon" aria-hidden="true">📖</span>
+          <div>
+            <h3>Inaugural Learning Program</h3>
+            <p><em>With Mrs. Fayge Grossman and Mrs. Rivka Segal</em></p>
+            <p>Tuesdays, October 27 &ndash; December 15, 2026, 8 sessions</p>
+          </div>
+        </div>
       </section>

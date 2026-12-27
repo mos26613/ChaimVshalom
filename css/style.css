@@ -416,9 +416,11 @@ main h1::after,
   margin-bottom: 2.5rem;
 }
 
-/* Jumping to a section (e.g. "Register for classes" to #registration) leaves a
-   little room above its heading, also while the section is still fading in */
-.section[id] {
+/* Jumping to a section or card (e.g. "Register for classes" to #registration,
+   or the Home page "Details & registration" to #tu-bshvat-event) leaves a
+   little room above it, also while it is still fading in */
+.section[id],
+.card[id] {
   scroll-margin-top: 2rem;
 }
 
@@ -756,6 +758,101 @@ main h1::after,
 
 .actions-label + .actions {
   margin-top: 0.4rem;
+}
+
+/* ---------- Event boxes (Home and Events pages) ---------- */
+/* The next event, featured on the Home page: a small flyer beside its name,
+   speakers, date and a button to the Events page. Change or remove the box
+   in index.html when the event is over. */
+.featured-event {
+  display: flex;
+  flex-wrap: wrap;             /* very narrow phones: the text goes under the flyer */
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.featured-event > div {
+  flex: 1 1 11rem;
+}
+
+.featured-event-flyer {
+  flex: 0 0 7rem;
+}
+
+.featured-event-flyer img {
+  width: 100%;
+  border: 1px solid var(--color-gold);
+  border-radius: 0.5rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.featured-event h2 {
+  margin: 0 0 0.4rem;
+}
+
+.featured-event p {
+  margin: 0.3rem 0;
+}
+
+/* The small "Coming up" label above the event's name */
+.featured-event-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+@media (min-width: 48rem) {
+  .featured-event-flyer {
+    flex-basis: 10rem;
+  }
+}
+
+/* A past event (Events page, "Past events"), kept small: a little flyer (or
+   an icon, for events without a flyer) beside its name and date. Tapping the
+   little flyer opens it full size. */
+.past-event {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  max-width: 30rem;
+}
+
+.past-event + .past-event {
+  margin-top: 1rem;
+}
+
+.past-event-flyer {
+  flex: 0 0 5.5rem;
+}
+
+.past-event-flyer img {
+  width: 100%;
+  border: 1px solid var(--color-gold);
+  border-radius: 0.4rem;
+}
+
+/* In place of a flyer: an emoji on a small lavender card of the same shape */
+.past-event-icon {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 2 / 3;
+  background: var(--color-lavender);
+  border: 1px solid var(--color-gold);
+  border-radius: 0.4rem;
+  font-size: 2rem;
+}
+
+.past-event h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
+}
+
+.past-event p {
+  margin: 0.15rem 0;
+  font-size: 0.92rem;
+  color: var(--color-muted);
 }
 
 /* ---------- Scroll fade-in ---------- */
@@ -1195,8 +1292,9 @@ html:not(.js) .copy-button {
     backdrop-filter: blur(6px);
   }
 
-  /* Jumping to a section (e.g. #registration) leaves room for the links row */
-  .section[id] {
+  /* Jumping to a section or card (e.g. #registration) leaves room for the links row */
+  .section[id],
+  .card[id] {
     scroll-margin-top: 6rem;
   }
 

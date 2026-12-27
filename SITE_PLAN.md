@@ -262,13 +262,18 @@ first (see `CLAUDE.md`).
 
 ### Reminders
 
-- After **December 15, 2026** the home page banner ("Now running: our first
-  learning program") and the Classes page will be out of date — update them,
-  including the calendar file `files/inaugural-program.ics` (a new program
-  needs a new calendar file) and the Google Calendar link of the 🤖 Android
-  button in `classes.html` (the tests check that the two match).
-  Also update or remove the floating "Register for classes" button
-  (`_layouts/default.html`) if there is no program open for registration.
+- ~~After December 15, 2026, update the Home banner and the Classes page~~
+  **Done (Dec 27, 2026):** the "Now running" banner was replaced by a
+  "Coming up" box for the Tu B'Shvat Event; the Inaugural Learning Program and
+  the Chanukah Chagigah moved to "Past events" on the Events page; the Classes
+  page says new classes are coming, with a link to Past events. Its "Add to my
+  calendar" buttons were removed (`test_calendar.js` is off in `run_all.sh`
+  until a new program brings them back with a new calendar file).
+- The floating "Register for classes" button (`_layouts/default.html`) is
+  still on every page although no program is open for registration; ask the
+  maintainer whether to keep it.
+- After **January 16, 2027**, move the Tu B'Shvat Event to "Past events" and
+  remove the "Coming up" box from the Home page (or point it to the next event).
 
 ### Before going public
 
