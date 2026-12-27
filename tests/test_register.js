@@ -1,5 +1,5 @@
-// The floating "Register for classes" button: on every page, inside the screen,
-// never covering the footer links, and it opens an email to the center (subject "Class registration").
+// The floating "Register for events" button: on every page, inside the screen,
+// never covering the footer links, and it goes to the upcoming event's card on the Events page.
 const { chromium } = require('playwright');
 (async () => { const b = await chromium.launch(); let bad = 0;
  const pages = ['index', 'about', 'classes', 'events', 'support', 'contact', 'privacy'];
@@ -14,7 +14,7 @@ const { chromium } = require('playwright');
          inside: box.left >= 0 && box.right <= innerWidth && box.bottom <= innerHeight,
          overflow: document.documentElement.scrollWidth - innerWidth }; });
      if (!r) { fail(`${w}px ${pg}: no button`); continue; }
-     if (!r.text.includes('Register for classes') || r.href !== 'mailto:cvswomenslc@gmail.com?subject=Class%20registration' || !r.fixed || !r.inside || r.overflow > 0)
+     if (!r.text.includes('Register for events') || r.href !== 'events.html#tu-bshvat-event' || !r.fixed || !r.inside || r.overflow > 0)
        fail(`${w}px ${pg}: ${JSON.stringify(r)}`);
    }
    // At the very bottom of the page, the button must not cover the footer links

@@ -6,7 +6,7 @@
    Contents (search for the ---------- titles):
      Colors, fonts and layers   Basic reset   Page background   Header
      Main content   Buttons   Class details and icons   Scroll fade-in
-     Footer   Footer pop-ups   Floating "Register for classes" button
+     Footer   Footer pop-ups   Floating "Register for events" button
      Home page logo intro   Printing   Wider screens
    ========================================================================== */
 
@@ -42,7 +42,7 @@
   /* Layers: which things sit on top of which (higher numbers are on top) */
   --layer-background: -1;      /* the page background washes and leaves */
   --layer-popup: 10;           /* footer tooltip and Email us pop-up */
-  --layer-floating-button: 15; /* "Register for classes" */
+  --layer-floating-button: 15; /* "Register for events" */
   --layer-menu: 20;            /* the open phone menu box */
   --layer-menu-button: 25;     /* the phone Menu button while it stays in the corner */
   --layer-header: 30;          /* the stuck row of page links on large screens */
@@ -416,7 +416,7 @@ main h1::after,
   margin-bottom: 2.5rem;
 }
 
-/* Jumping to a section or card (e.g. "Register for classes" to #registration,
+/* Jumping to a section or card (e.g. "Register for events" to #tu-bshvat-event,
    or the Home page "Details & registration" to #tu-bshvat-event) leaves a
    little room above it, also while it is still fading in */
 .section[id],
@@ -1100,7 +1100,7 @@ html:not(.js) .copy-button {
   margin-top: 1rem;
 }
 
-/* ---------- Floating "Register for classes" button ----------
+/* ---------- Floating "Register for events" button ----------
    A soft pastel bubble that stays in the bottom-right corner while scrolling,
    on every page. */
 .register-float {

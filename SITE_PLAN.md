@@ -269,9 +269,10 @@ first (see `CLAUDE.md`).
   page says new classes are coming, with a link to Past events. Its "Add to my
   calendar" buttons were removed (`test_calendar.js` is off in `run_all.sh`
   until a new program brings them back with a new calendar file).
-- The floating "Register for classes" button (`_layouts/default.html`) is
-  still on every page although no program is open for registration; ask the
-  maintainer whether to keep it.
+- The floating button (`_layouts/default.html`) now says "✍️ Register for
+  events" and goes to the Tu B'Shvat Event card (the maintainer's request,
+  Dec 27, 2026, while no class program is open). Point it to the next event
+  after Jan 16, or back to the "Class registration" email for a new program.
 - After **January 16, 2027**, move the Tu B'Shvat Event to "Past events" and
   remove the "Coming up" box from the Home page (or point it to the next event).
 
