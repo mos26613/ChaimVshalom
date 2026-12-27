@@ -66,11 +66,13 @@
     </div>
   </main>
 
-  <!-- A floating "Register" button in the corner of every page; it opens an
-       email to the center (the address in _data/contact.yml), with the
-       subject "Class registration" already filled in. -->
-  <a class="register-float" href="mailto:{{ site.data.contact.email }}?subject={{ "Class registration" | url_encode | replace: "+", "%20" }}">
-    <span aria-hidden="true">✍️</span> Register for classes
+  <!-- A floating "Register" button in the corner of every page. While no
+       class program is open, it says "Register for events" and goes to the
+       upcoming event's card on the Events page (where its WhatsApp and Email
+       buttons are). For the next class program it can go back to an email:
+       mailto:{{ site.data.contact.email }}?subject=Class%20registration -->
+  <a class="register-float" href="events.html#tu-bshvat-event">
+    <span aria-hidden="true">✍️</span> Register for events
   </a>
 
 {% include footer.html %}

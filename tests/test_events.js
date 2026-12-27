@@ -1,5 +1,9 @@
-// Flyer cards. Events page: the Chanukah Chagigah card (flyer, date, Email us +
-// WhatsApp us to register). News page: the Living Tehillim post (flyer,
+// Flyer cards. Events page: the Tu B'Shvat Event card (flyer, speakers, date,
+// WhatsApp + Email to register); "Past events" at the bottom with the Chanukah
+// Chagigah (small flyer that opens full size, Hebrew date marked) and the
+// Inaugural Learning Program, both kept small. Home page: the "Coming up" box
+// (small flyer, button to the event card, fits on screen). Classes page: links
+// to Past events. News page: the Living Tehillim post (flyer,
 // store-price line, Pre-order button to the Google Form in a new tab), and it
 // is no longer on the Events page. Each flyer loads, is not wider than its
 // card, and sits above the text on phones and beside it on larger screens.
@@ -36,15 +40,35 @@ async function measure(id) {
    // Events page
    await p.goto('http://localhost:8765/events.html', { waitUntil: 'networkidle' });
    if (await overflow() > 0) probs.push('Events page scrolls sideways');
-   checkFlyer('Chagigah', await p.evaluate(measure, 'chanukah-chagigah'));
-   const chagigah = await p.evaluate(() => {
-     const c = document.getElementById('chanukah-chagigah');
+   checkFlyer("Tu B'Shvat", await p.evaluate(measure, 'tu-bshvat-event'));
+   const tu = await p.evaluate(() => {
+     const c = document.getElementById('tu-bshvat-event');
      return c && {
-       date: /Tuesday, December 8th/.test(c.textContent),
-       hebrewDate: [...c.querySelectorAll('.details [lang="he"][dir="rtl"]')].some(e => e.textContent === 'כ״ח כסלו'),
-       email: !!c.querySelector('.actions a[href^="mailto:cvswomenslc@gmail.com"]'),
-       whatsapp: !!c.querySelector('.actions a[href^="https://wa.me/972509332205"][target="_blank"]') }; });
-   if (chagigah && !Object.values(chagigah).every(Boolean)) probs.push('Chagigah ' + JSON.stringify(chagigah));
+       upcoming: !!c.closest('.section') && /Upcoming/.test(c.closest('.section').querySelector('h2').textContent),
+       speakers: /Mrs\. Blimi Botwinick/.test(c.textContent) && /Be Fruitful and Grateful/.test(c.textContent)
+         && /Mrs\. Fayge Grossman/.test(c.textContent) && /Amen and Emunah/.test(c.textContent),
+       date: /Motzei Shabbos, January 16th, 2027/.test(c.textContent) && /8:00 p\.m\./.test(c.textContent),
+       place: /Location to be announced/.test(c.textContent), price: /30₪/.test(c.textContent),
+       whatsapp: !!c.querySelector('.actions a[href^="https://wa.me/972509332205"][target="_blank"]'),
+       email: !!c.querySelector('.actions a[href^="mailto:cvswomenslc@gmail.com"]') }; });
+   if (tu && !Object.values(tu).every(Boolean)) probs.push("Tu B'Shvat " + JSON.stringify(tu));
+   // Past events: at the bottom (after Trips), small cards
+   const past = await p.evaluate(async () => {
+     const s = document.getElementById('past-events'); if (!s) return null;
+     const ch = document.getElementById('chanukah-chagigah'), ip = document.getElementById('inaugural-program');
+     const img = ch && ch.querySelector('img'); if (img) { img.loading = 'eager'; if (!img.complete) await new Promise(r => { img.onload = img.onerror = r; }); }
+     const sections = [...document.querySelectorAll('main .section')];
+     const link = ch && ch.querySelector('a.past-event-flyer');
+     const small = e => e && e.getBoundingClientRect().height < 260;
+     return { last: sections[sections.length - 1] === s, inside: !!ch && s.contains(ch) && !!ip && s.contains(ip),
+       notUpcoming: !document.querySelector('.flyer-card#chanukah-chagigah'),
+       flyer: !!img && img.naturalWidth > 0 && img.getBoundingClientRect().width <= 100,
+       opens: !!link && link.getAttribute('href') === 'images/chanukah-chagigah-flyer.webp' && link.target === '_blank',
+       hebrewDate: !!ch && [...ch.querySelectorAll('[lang="he"][dir="rtl"]')].some(e => e.textContent === 'כ״ח כסלו'),
+       program: !!ip && /Inaugural Learning Program/.test(ip.textContent) && /October 27/.test(ip.textContent),
+       small: small(ch) && small(ip),
+       fits: [ch, ip].every(e => e && e.getBoundingClientRect().right <= innerWidth) }; });
+   if (!past || !Object.values(past).every(Boolean)) probs.push('Past events ' + JSON.stringify(past));
    if (await p.evaluate(() => !!document.getElementById('living-tehillim')))
      probs.push('the Living Tehillim post is still on the Events page');
    if (process.argv[2]) await p.screenshot({ path: `${process.argv[2]}/events-${w}.png`, fullPage: true });
@@ -61,9 +85,35 @@ async function measure(id) {
    if (tehillim && !Object.values(tehillim).every(Boolean)) probs.push('Living Tehillim ' + JSON.stringify(tehillim));
    if (process.argv[2]) await p.screenshot({ path: `${process.argv[2]}/news-${w}.png`, fullPage: true });
 
-   // Home page quick link
+   // Classes page: the finished program points to Past events
+   await p.goto('http://localhost:8765/classes.html', { waitUntil: 'networkidle' });
+   if (!await p.evaluate(() => !!document.querySelector('main a[href="events.html#past-events"]')))
+     probs.push('Classes page has no link to Past events');
+
+   // Home page "Coming up" box
    await p.goto('http://localhost:8765/index.html', { waitUntil: 'networkidle' });
    if (await overflow() > 0) probs.push('Home page scrolls sideways');
+   const feat = await p.evaluate(async () => {
+     const f = document.querySelector('.featured-event'); if (!f) return null;
+     const img = f.querySelector('img'); if (!img.complete) await new Promise(r => { img.onload = img.onerror = r; });
+     const btn = f.querySelector('a.button'), fr = f.getBoundingClientRect();
+     return { title: /Tu B'Shvat Event/.test(f.querySelector('h2').textContent),
+       date: /Motzei Shabbos, January 16th, 8:00 p\.m\./.test(f.textContent),
+       flyer: img.naturalWidth > 0 && img.alt.length > 10,
+       button: !!btn && btn.getAttribute('href') === 'events.html#tu-bshvat-event',
+       fits: fr.left >= 0 && fr.right <= innerWidth && btn.getBoundingClientRect().right <= fr.right,
+       oldBanner: !/Now running/.test(document.body.textContent) }; });
+   if (!feat || !Object.values(feat).every(Boolean)) probs.push('Coming up box ' + JSON.stringify(feat));
+   else {
+     await p.click('.featured-event a.button'); await p.waitForURL('**/events.html#tu-bshvat-event'); await p.waitForTimeout(300);
+     const seen = await p.evaluate(() => {
+       const top = document.querySelector('#tu-bshvat-event').getBoundingClientRect().top;
+       const hdr = document.querySelector('.site-header');
+       const covered = getComputedStyle(hdr).position === 'sticky' ? hdr.getBoundingClientRect().bottom : 0;
+       return { top, covered, h: innerHeight }; });
+     if (seen.top < seen.covered - 1 || seen.top > seen.h / 2) probs.push('Details button: event card not shown well ' + JSON.stringify(seen));
+     await p.goto('http://localhost:8765/index.html', { waitUntil: 'networkidle' });
+   }
    const quick = await p.evaluate(() => {
      const a = document.querySelector('.quick-link'), r = a && a.getBoundingClientRect();
      return a && { href: a.getAttribute('href'), inside: r.left >= 0 && r.right <= innerWidth,
@@ -82,7 +132,7 @@ async function measure(id) {
    if (process.argv[2]) await p.screenshot({ path: `${process.argv[2]}/home-quick-${w}.png` });
 
    if (probs.length) probs.forEach(m => fail(`${w}px: ${m}`));
-   else console.log(String(w).padStart(5), 'px: Events and News flyer cards, Home quick link OK');
+   else console.log(String(w).padStart(5), 'px: Events (Tu B\'Shvat, Past events) and News flyer cards, Home box and quick link OK');
    await p.close(); }
  process.exitCode = bad ? 1 : 0;   // tells run_all.sh whether this check passed
  console.log(bad ? `${bad} FLYER CARD PROBLEM(S)` : 'FLYER CARD CHECKS PASSED'); await b.close(); })();

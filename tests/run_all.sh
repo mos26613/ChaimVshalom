@@ -80,10 +80,12 @@ check test_footer     node "$REPO/tests/test_footer.js"                     # fo
 check test_register   node "$REPO/tests/test_register.js" "$WORK/shots"     # floating "Register for classes" button, Registration section
 check test_nav_hover  node "$REPO/tests/test_nav_hover.js" "$WORK/shots"    # pink underline on header links when hovered
 check test_about      node "$REPO/tests/test_about.js" "$WORK/shots"        # About page sections and dedication
-check test_events     node "$REPO/tests/test_events.js" "$WORK/shots"       # flyer cards: Chanukah Chagigah (Events), Living Tehillim (News)
+check test_events     node "$REPO/tests/test_events.js" "$WORK/shots"       # flyer cards: Tu B'Shvat + Past events (Events), Coming up box (Home), Living Tehillim (News)
 check test_sticky     node "$REPO/tests/test_sticky.js" "$WORK/shots"       # sticky links row (large screens), Menu button (phones)
 check test_background node "$REPO/tests/test_background.js"                 # page background: washes everywhere, leaves on large screens
-check test_calendar   node "$REPO/tests/test_calendar.js"                   # Classes page Apple / Android calendar buttons
+# test_calendar is off for now: the Classes page has no "Add to my calendar" buttons
+# until the next program. Turn it back on (remove the "#") when they return.
+# check test_calendar   node "$REPO/tests/test_calendar.js"                   # Classes page Apple / Android calendar buttons
 check test_arc        node "$REPO/tests/test_arc.js" "$WORK/shots"          # pesukim arc over the logo
 check test_header_decor node "$REPO/tests/test_header_decor.js" "$WORK/shots"  # header washes, book medallions, plain stuck row
 check screenshots     node "$REPO/tests/screenshots.js" 8765 "$WORK/shots"  # full-page screenshots (phone + computer)
